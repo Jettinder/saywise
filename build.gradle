@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'it.voce'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.voce.locale'
+        minSdk 33
+        targetSdk 35
+        versionCode 8
+        versionName '0.8'
+    }
+}
+dependencies { implementation files('libs/jna.aar', 'libs/vosk.aar') }
