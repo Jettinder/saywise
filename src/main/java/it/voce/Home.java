@@ -44,7 +44,7 @@ public class Home extends Activity {
         scroll.addView(root);
         setContentView(scroll);
 
-        TextView title = text("Voce locale", 34, INK);
+        TextView title = text("Saywise", 34, INK);
         title.setTypeface(Typeface.create("serif", Typeface.NORMAL));
         root.addView(title);
         TextView lead = text("Detta in qualsiasi app.\nTutto resta sul telefono.", 17, SOFT);

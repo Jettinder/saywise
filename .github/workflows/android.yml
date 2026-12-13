@@ -16,5 +16,5 @@ jobs:
       - run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Voce-locale-Android
+          name: Saywise-Android
           path: build/outputs/apk/debug/*.apk

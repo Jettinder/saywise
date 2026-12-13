@@ -1,4 +1,4 @@
-# Voce locale
+# Saywise
 
 Dettatura vocale in italiano per Android, in stile Wispr Flow: un cerchio sopra la tastiera, lo tocchi, parli, lo ritocchi e il testo compare nel campo in cui stai scrivendo. Il riconoscimento gira tutto sul telefono con Whisper (whisper.cpp): niente account, niente server, e l'app non ha il permesso INTERNET.
 
@@ -16,7 +16,7 @@ Dalla pagina [Releases](../../releases/latest):
 
 | File | A cosa serve |
 |---|---|
-| `Voce-locale-0.8.apk` | l'app |
+| `Saywise-0.9.apk` | l'app |
 | `ggml-large-v3-turbo-q8_0.bin` | il modello Whisper (874 MB), da copiare sul telefono |
 
 Senza il modello l'app funziona lo stesso, ma usa un riconoscimento di riserva (Google sul dispositivo o Vosk) molto meno preciso.
@@ -29,7 +29,7 @@ Serve un PC con [platform-tools](https://developer.android.com/tools/releases/pl
 
 ```bash
 # 1. installa l'app
-adb install -r Voce-locale-0.8.apk
+adb install -r Saywise-0.9.apk
 
 # 2. copia il modello nella cartella dell'app
 adb shell mkdir -p /sdcard/Android/data/it.voce.locale/files/models
@@ -51,15 +51,15 @@ Fatto: apri un campo di testo e il cerchio compare sopra la tastiera.
 
 ## Installazione diretta sul telefono
 
-1. Scarica `Voce-locale-0.8.apk` sul telefono e aprilo. Se Android lo chiede, consenti al browser o al gestore file di installare app sconosciute.
+1. Scarica `Saywise-0.9.apk` sul telefono e aprilo. Se Android lo chiede, consenti al browser o al gestore file di installare app sconosciute.
 2. Se Play Protect blocca l'installazione, tocca "Altri dettagli" → "Installa comunque". L'app non è sul Play Store, quindi l'avviso è normale.
-3. Apri Voce locale e tocca "Microfono" per concedere il permesso.
-4. Tocca "Accessibilità" e attiva Voce locale tra i servizi installati.
-   - Se la voce è grigia ("Impostazione con restrizioni"): Impostazioni → App → Voce locale → menu ⋮ in alto a destra → "Consenti impostazioni con restrizioni", poi riprova.
+3. Apri Saywise e tocca "Microfono" per concedere il permesso.
+4. Tocca "Accessibilità" e attiva Saywise tra i servizi installati.
+   - Se la voce è grigia ("Impostazione con restrizioni"): Impostazioni → App → Saywise → menu ⋮ in alto a destra → "Consenti impostazioni con restrizioni", poi riprova.
 5. Copia il modello: collega il telefono al PC in modalità trasferimento file e metti `ggml-large-v3-turbo-q8_0.bin` in
    `Android/data/it.voce.locale/files/models/`
    (la cartella esiste dopo il primo avvio dell'app). Dal telefono stesso Android non lascia scrivere in `Android/data`, quindi per questo passaggio serve un PC, oppure il comando `adb push` qui sopra.
-6. Riapri Voce locale: nella schermata deve comparire la riga "Whisper large-v3-turbo-q8_0" con la spunta.
+6. Riapri Saywise: nella schermata deve comparire la riga "Whisper large-v3-turbo-q8_0" con la spunta.
 
 ## Uso
 

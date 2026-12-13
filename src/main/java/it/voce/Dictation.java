@@ -42,7 +42,7 @@ import org.vosk.Recognizer;
 import org.vosk.android.StorageService;
 
 /**
- * Voce locale — dictation bubble above the keyboard.
+ * Saywise — dictation bubble above the keyboard.
  *
  * Audio is captured with AudioRecord directly (no audio focus is requested), so music keeps playing.
  * When something is playing, the VOICE_COMMUNICATION source is used with the platform echo canceller,
@@ -237,7 +237,7 @@ public class Dictation extends AccessibilityService {
 
     private void start() {
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            message("Abilita il microfono in Voce locale"); return;
+            message("Abilita il microfono in Saywise"); return;
         }
         if (model == null) { load(); refresh(); return; }
         loadWhisper();
@@ -491,7 +491,7 @@ public class Dictation extends AccessibilityService {
                 }
                 if (!cancelled) finalJson = recognizer.getFinalResult();
             } catch (SecurityException e) {
-                failure = "Abilita il microfono in Voce locale";
+                failure = "Abilita il microfono in Saywise";
             } catch (Exception e) {
                 failure = "Avvio del microfono non riuscito";
             } finally {
