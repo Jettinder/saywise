@@ -32,6 +32,38 @@ final class Whisper {
         return any != null && any.length > 0 ? any[0] : null;
     }
 
+    // ── shared instance for the voice input method: loaded on demand, freed after 3 idle minutes ──
+    private static final Object LOCK = new Object();
+    private static Whisper shared;
+    private static final android.os.Handler MAIN = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final Runnable RELEASE = () -> new Thread(() -> {
+        synchronized (LOCK) { if (shared != null) { shared.close(); shared = null; } }
+    }, "saywise-free").start();
+
+    private static Whisper sharedInstance(Context c) {
+        synchronized (LOCK) {
+            if (shared == null) { File f = pickModel(c); if (f != null) shared = load(f); }
+            return shared;
+        }
+    }
+
+    /** Starts loading the model in the background so it is ready when recording stops. */
+    static void warm(Context c) {
+        Context app = c.getApplicationContext();
+        MAIN.removeCallbacks(RELEASE);
+        new Thread(() -> sharedInstance(app), "saywise-warm").start();
+    }
+
+    static String runShared(Context c, short[] pcm, int n) {
+        MAIN.removeCallbacks(RELEASE);
+        try {
+            Whisper w = sharedInstance(c.getApplicationContext());
+            return w == null ? "" : w.run(pcm, n);
+        } finally {
+            MAIN.postDelayed(RELEASE, 180_000);
+        }
+    }
+
     private long ctx;
     final String name;
 

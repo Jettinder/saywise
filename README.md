@@ -16,8 +16,8 @@ Dalla pagina [Releases](../../releases/latest):
 
 | File | A cosa serve |
 |---|---|
-| `Saywise-0.9.apk` | l'app |
-| `ggml-large-v3-turbo-q8_0.bin` | il modello Whisper (874 MB), da copiare sul telefono |
+| `Saywise-0.12.apk` | l'app |
+| [`ggml-large-v3-turbo-q8_0.bin`](https://github.com/Jettinder/saywise/releases/download/v0.9/ggml-large-v3-turbo-q8_0.bin) | il modello Whisper (874 MB), da copiare sul telefono (allegato alla release v0.9) |
 
 Senza il modello l'app funziona lo stesso, ma usa un riconoscimento di riserva (Google sul dispositivo o Vosk) molto meno preciso.
 
@@ -29,7 +29,7 @@ Serve un PC con [platform-tools](https://developer.android.com/tools/releases/pl
 
 ```bash
 # 1. installa l'app
-adb install -r Saywise-0.9.apk
+adb install -r Saywise-0.12.apk
 
 # 2. copia il modello nella cartella dell'app
 adb shell mkdir -p /sdcard/Android/data/it.voce.locale/files/models
@@ -51,7 +51,7 @@ Fatto: apri un campo di testo e il cerchio compare sopra la tastiera.
 
 ## Installazione diretta sul telefono
 
-1. Scarica `Saywise-0.9.apk` sul telefono e aprilo. Se Android lo chiede, consenti al browser o al gestore file di installare app sconosciute.
+1. Scarica `Saywise-0.12.apk` sul telefono e aprilo. Se Android lo chiede, consenti al browser o al gestore file di installare app sconosciute.
 2. Se Play Protect blocca l'installazione, tocca "Altri dettagli" → "Installa comunque". L'app non è sul Play Store, quindi l'avviso è normale.
 3. Apri Saywise e tocca "Microfono" per concedere il permesso.
 4. Tocca "Accessibilità" e attiva Saywise tra i servizi installati.
@@ -66,6 +66,17 @@ Fatto: apri un campo di testo e il cerchio compare sopra la tastiera.
 Tocca il cerchio per iniziare, parla, toccalo di nuovo per inserire il testo. La trascrizione arriva qualche secondo dopo lo stop. Tieni premuto e trascina per spostare il cerchio.
 
 Durante una telefonata Android può riservare il microfono alla chiamata: in quel caso l'app te lo segnala.
+
+## Cerchio o tasto microfono della tastiera
+
+Nella schermata dell'app puoi spegnere il cerchio flottante. Saywise è anche un metodo di immissione vocale: le tastiere che passano la dettatura al motore vocale di sistema (per esempio HeliBoard) lo aprono dal proprio tasto microfono. Attivalo in Impostazioni → Gestione generale → Elenco tastiere, oppure:
+
+```bash
+adb shell ime enable it.voce.locale/it.voce.VoiceIme
+adb shell settings put secure default_voice_input_method it.voce.locale/it.voce.VoiceIme
+```
+
+La tastiera Samsung e Gboard usano solo il proprio motore vocale interno: con quelle resta il cerchio.
 
 ## Altri modelli
 

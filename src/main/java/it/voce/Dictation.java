@@ -198,7 +198,7 @@ public class Dictation extends AccessibilityService {
                 }
             }
         }
-        if (keyboard.isEmpty()) {
+        if (keyboard.isEmpty() || !getSharedPreferences("voce", MODE_PRIVATE).getBoolean("bubble", true)) {
             if (bubble != null) { manager.removeView(bubble); bubble = null; reset(); }
             return;
         }

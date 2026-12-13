@@ -1,0 +1,3 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android" android:supportsSwitchingToNextInputMethod="true">
+    <subtype android:label="Saywise" android:imeSubtypeLocale="it_IT" android:languageTag="it-IT" android:imeSubtypeMode="voice" android:isAuxiliary="true" android:overridesImplicitlyEnabledSubtype="true"/>
+</input-method>

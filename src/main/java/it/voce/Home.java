@@ -30,6 +30,7 @@ public class Home extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(PAPER);
         getWindow().setNavigationBarColor(PAPER);
+        getWindow().getDecorView(); // the decor must exist before asking for the insets controller
         WindowInsetsController ic = getWindow().getInsetsController();
         if (ic != null) ic.setSystemBarsAppearance(
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
@@ -95,6 +96,18 @@ public class Home extends Activity {
         rows.addView(row("Microfono", mic, v -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1)));
         rows.addView(line());
         rows.addView(row("Accessibilità", serviceEnabled(), v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
+        rows.addView(line());
+        android.content.SharedPreferences prefs = getSharedPreferences("voce", MODE_PRIVATE);
+        boolean bubbleOn = prefs.getBoolean("bubble", true);
+        View.OnClickListener flip = v -> { prefs.edit().putBoolean("bubble", !bubbleOn).apply(); update(); };
+        View bubbleRow = row("Cerchio flottante", bubbleOn, flip);
+        bubbleRow.setOnClickListener(flip);
+        rows.addView(bubbleRow);
+        rows.addView(line());
+        boolean ime = false;
+        for (android.view.inputmethod.InputMethodInfo i : getSystemService(android.view.inputmethod.InputMethodManager.class).getEnabledInputMethodList())
+            if (getPackageName().equals(i.getPackageName()) && i.getServiceName().endsWith("VoiceIme")) ime = true;
+        rows.addView(row("Tasto microfono della tastiera", ime, v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
         rows.addView(line());
         java.io.File m = Whisper.pickModel(this);
         String mname = m == null ? "Modello Whisper" : "Whisper " + m.getName().replace("ggml-", "").replace(".bin", "");
